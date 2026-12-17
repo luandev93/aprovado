@@ -1,0 +1,60 @@
+name: Validate Aprova360
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate Python syntax
+        run: python -m py_compile scripts/*.py
+
+      - name: Validate JavaScript syntax
+        run: node --check public/js/app.js
+
+      - name: Validate JSON files
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          files = list(Path("public").rglob("*.json"))
+          for path in files:
+              with path.open(encoding="utf-8") as stream:
+                  json.load(stream)
+          print(f"{len(files)} arquivos JSON válidos.")
+          PY
+
+      - name: Find unresolved answer markers
+        run: python scripts/audit_question_completeness.py --output "${{ runner.temp }}/editorial-audit.json"
+
+      - name: Upload editorial audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: aprova360-editorial-audit
+          path: ${{ runner.temp }}/editorial-audit.json
+          if-no-files-found: error
+          retention-days: 30

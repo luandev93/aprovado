@@ -19,6 +19,7 @@
       var saved = JSON.parse(localStorage.getItem("porfarrev-progress-v1") || "{}");
       var theme = saved.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.dataset.theme = theme;
+      document.documentElement.dataset.palette = saved.palette || "blue";
       var meta = document.querySelector('meta[name="theme-color"]');
       if (meta) meta.content = theme === "dark" ? "#121614" : "#0e3b34";
     } catch (error) {}
@@ -30,6 +31,7 @@
     <a class="brand" href="#/">Aprova360</a>
     <span class="spacer"></span>
     <button type="button" class="install-btn" id="install" hidden>Instalar app</button>
+    <button type="button" class="icon-btn" id="appearance" aria-label="Configurar aparência" title="Aparência">Aa</button>
     <button type="button" class="icon-btn" id="theme" aria-pressed="false" aria-label="Ativar modo escuro">
       <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
         <path d="M21 14.5A8.5 8.5 0 1 1 9.5 3 7 7 0 0 0 21 14.5z"></path>

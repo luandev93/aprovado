@@ -9,8 +9,8 @@
   "scope": "/Aprova360/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#efe7d6",
-  "theme_color": "#0e3b34",
+  "background_color": "#eff6ff",
+  "theme_color": "#1d4ed8",
   "icons": [
     {
       "src": "icons/icon-192.png",

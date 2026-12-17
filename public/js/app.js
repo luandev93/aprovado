@@ -28,6 +28,7 @@ const main = document.querySelector("#conteudo");
 const dialog = document.querySelector("#dialog");
 const installBtn = document.querySelector("#install");
 const themeBtn = document.querySelector("#theme");
+const appearanceBtn = document.querySelector("#appearance");
 
 function emptyResume() {
   return { current: null, byAula: {}, bySubject: {} };
@@ -61,7 +62,7 @@ function loadState() {
     data.answers = data.answers && typeof data.answers === "object" ? data.answers : {};
     return normalizeResume(data);
   } catch (error) {
-    return normalizeResume({ v: 1, theme: null, answers: {}, last: {} });
+    return normalizeResume({ v: 1, theme: null, palette: "blue", answers: {}, last: {} });
   }
 }
 
@@ -827,6 +828,13 @@ async function render() {
   }
 }
 
+function themeColor() {
+  const palette = state.palette || "blue";
+  if (palette === "graphite") return document.documentElement.dataset.theme === "dark" ? "#09090b" : "#f4f4f5";
+  if (palette === "emerald") return document.documentElement.dataset.theme === "dark" ? "#061c16" : "#ecfdf5";
+  return document.documentElement.dataset.theme === "dark" ? "#0b1728" : "#eff6ff";
+}
+
 function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   state.theme = theme;
@@ -834,7 +842,45 @@ function applyTheme(theme) {
   themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
   themeBtn.setAttribute("aria-label", theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro");
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = theme === "dark" ? "#121614" : "#0e3b34";
+  if (meta) meta.content = themeColor();
+}
+
+function applyPalette(palette) {
+  const allowed = ["blue", "graphite", "emerald"];
+  state.palette = allowed.includes(palette) ? palette : "blue";
+  document.documentElement.dataset.palette = state.palette;
+  saveState();
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = themeColor();
+}
+
+function openAppearance() {
+  const current = state.palette || "blue";
+  dialog.innerHTML = `<h2>Aparência</h2>
+    <p class="appearance-help">Escolha uma paleta. O modo claro/escuro continua independente e a preferência fica salva neste dispositivo.</p>
+    <div class="appearance-field">
+      <label for="palette-select">Paleta de cores</label>
+      <select id="palette-select">
+        <option value="blue" ${current === "blue" ? "selected" : ""}>Azul institucional</option>
+        <option value="graphite" ${current === "graphite" ? "selected" : ""}>Grafite</option>
+        <option value="emerald" ${current === "emerald" ? "selected" : ""}>Esmeralda</option>
+      </select>
+    </div>
+    <div class="palette-preview" aria-hidden="true">
+      <i style="background:#102a43"></i><i style="background:#1d4ed8"></i><i style="background:#93c5fd"></i>
+      <i style="background:#18181b"></i><i style="background:#71717a"></i><i style="background:#d4d4d8"></i>
+      <i style="background:#064e3b"></i><i style="background:#047857"></i><i style="background:#6ee7b7"></i>
+    </div>
+    <div class="actions">
+      <button type="button" class="ghost" id="close-appearance">Fechar</button>
+      <button type="button" class="primary" id="save-appearance">Aplicar paleta</button>
+    </div>`;
+  dialog.showModal();
+  dialog.querySelector("#close-appearance").addEventListener("click", () => dialog.close());
+  dialog.querySelector("#save-appearance").addEventListener("click", () => {
+    applyPalette(dialog.querySelector("#palette-select").value);
+    dialog.close();
+  });
 }
 
 function installedApp() {
@@ -884,6 +930,8 @@ window.addEventListener("appinstalled", () => {
   updateInstall();
 });
 
+appearanceBtn.addEventListener("click", openAppearance);
+
 themeBtn.addEventListener("click", () => {
   const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   applyTheme(next);
@@ -903,6 +951,7 @@ window.addEventListener("hashchange", () => {
   render();
 });
 
+applyPalette(state.palette || document.documentElement.dataset.palette || "blue");
 applyTheme(document.documentElement.dataset.theme || "light");
 updateInstall();
 render();
