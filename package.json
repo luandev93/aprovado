@@ -1,0 +1,39 @@
+{
+  "name": "aprovado",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "APROVADO — preparação para concursos com frontend estático e backend Convex.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "cloud:build": "node scripts/build-cloud.mjs",
+    "cloud:dev": "convex dev",
+    "cloud:dev:once": "convex dev --once",
+    "cloud:codegen": "convex codegen",
+    "cloud:deploy:prod": "convex deploy",
+    "cloud:seed:questions": "node scripts/seed-convex-questions.mjs",
+    "convex:set-role": "node scripts/convex-set-role.mjs",
+    "content:build": "python scripts/parse_questions.py",
+    "serve": "python scripts/serve.py",
+    "test": "npm run test:frontend",
+    "test:frontend": "node --test \"tests/frontend/**/*.test.mjs\"",
+    "test:browser": "node --test \"tests/browser/**/*.test.mjs\"",
+    "test:convex": "node scripts/test-convex-local.mjs",
+    "test:cloud-e2e": "node scripts/test-cloud-e2e.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@convex-dev/auth": "^2.1.0",
+    "convex": "^1.52.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.66.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

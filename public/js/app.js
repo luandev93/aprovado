@@ -1,5 +1,22 @@
 const STORAGE_KEY = "porfarrev-progress-v1";
 const FILTER_KEY = "porfarrev-filter";
+const ARCHIVED_STORAGE_KEY = "aprovado-archived-ids-v1";
+let archivedQuestionIds = new Set();
+try {
+  const cachedArchived = JSON.parse(localStorage.getItem(ARCHIVED_STORAGE_KEY) || "[]");
+  if (Array.isArray(cachedArchived)) {
+    archivedQuestionIds = new Set(cachedArchived.filter((id) => typeof id === "string"));
+  }
+} catch (error) {}
+
+function cloudHook(name, ...args) {
+  try {
+    return window.AprovadoCloudHooks?.[name]?.(...args);
+  } catch (error) {
+    console.warn(`[APROVADO] hook ${name}:`, error);
+    return undefined;
+  }
+}
 const SUBJECTS = [
   { id: "farmacia", name: "Farmácia" },
   { id: "portugues", name: "Português" },
@@ -18,7 +35,8 @@ function tone(id) {
   }[id] || "";
 }
 
-const state = loadState();
+let storageKey = STORAGE_KEY;
+let state = loadState();
 const memory = new Map();
 let slide = "next";
 let touch = null;
@@ -29,6 +47,12 @@ const dialog = document.querySelector("#dialog");
 const installBtn = document.querySelector("#install");
 const themeBtn = document.querySelector("#theme");
 const appearanceBtn = document.querySelector("#appearance");
+
+document.querySelector(".skip")?.addEventListener("click", (event) => {
+  event.preventDefault();
+  main.focus({ preventScroll: true });
+  main.scrollIntoView({ block: "start" });
+});
 
 function emptyResume() {
   return { current: null, byAula: {}, bySubject: {} };
@@ -54,9 +78,9 @@ function normalizeResume(data) {
   return data;
 }
 
-function loadState() {
+function loadState(key = storageKey) {
   try {
-    const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "");
+    const data = JSON.parse(localStorage.getItem(key) || "");
     if (!data || typeof data !== "object") throw new Error("vazio");
     data.v = 1;
     data.answers = data.answers && typeof data.answers === "object" ? data.answers : {};
@@ -67,7 +91,14 @@ function loadState() {
 }
 
 function saveState() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  localStorage.setItem(storageKey, JSON.stringify(state));
+}
+
+function newAttemptId() {
+  if (globalThis.crypto && typeof globalThis.crypto.randomUUID === "function") {
+    return globalThis.crypto.randomUUID();
+  }
+  return `a-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
 function formatInt(value) {
@@ -229,6 +260,7 @@ function filterMode() {
 function visibleQuestions(questions) {
   const mode = filterMode();
   return questions.filter((question) => {
+    if (archivedQuestionIds.has(question.id)) return false;
     const record = answerOf(question.id);
     if (mode === "abertas") return !isDone(record);
     if (mode === "erros") return record && record.correct === false;
@@ -266,10 +298,13 @@ function rememberPlace(subject, aula, n) {
     && current.aula === aula
     && current.n === n;
   state.resume.byAula[key] = n;
-  state.resume.bySubject[subject] = { aula, n };
+  state.resume.bySubject[subject] = { subject, aula, n };
   state.resume.current = { subject, aula, n };
   state.last[subject] = { aula, n };
-  if (!same) saveState();
+  if (!same) {
+    saveState();
+    cloudHook("studyStateChanged");
+  }
 }
 
 function pickResume(questions, route) {
@@ -339,11 +374,15 @@ async function renderHome(indexes, token) {
   }).join("");
   const grandTotal = SUBJECTS.reduce((sum, subject) => sum + sumAulas(indexes[subject.id]), 0);
   const grand = tally("", grandTotal);
+  const cloudConfigured = Boolean(window.APROVADO_CLOUD_CONFIG && window.APROVADO_CLOUD_CONFIG.convexUrl);
+  const dataNote = cloudConfigured
+    ? "A sincronização por conta está disponível. Entre para salvar seu progresso na nuvem; o progresso local continua neste aparelho."
+    : "Nesta versão, o progresso permanece salvo neste dispositivo. A sincronização segura por conta será habilitada após a integração de autenticação e banco de dados.";
   if (token != null && token !== renderToken) return;
   main.innerHTML = `<section class="brand-hero"><div class="brand-hero-copy"><p class="brand-kicker"><span class="pulse-dot"></span> PLATAFORMA DE PREPARAÇÃO</p><h1 id="brand-title">Sua próxima<br><span>aprovação</span> começa aqui.</h1><p class="brand-lede">Estude com método, acompanhe sua evolução e transforme preparação em resultado. Um passo de cada vez, com consistência.</p><div class="brand-hero-actions"><a class="brand-cta" href="#/farmacia">Começar a estudar <span>↗</span></a><a class="brand-secondary" href="#/painel">Ver meu desempenho</a></div><div class="brand-proof"><span class="proof-mark">✓</span> Seu ritmo. Sua evolução. Seu objetivo.</div></div><div class="brand-hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="hero-emblem"><img src="brand-mark.svg" alt=""></div><div class="float-card float-card-top"><span class="float-icon">↗</span><span><b>Progresso contínuo</b><small>Uma questão por vez</small></span></div><div class="float-card float-card-bottom"><span class="float-check">✓</span><span><b>Foco no resultado</b><small>Estude com direção</small></span></div></div></section>
     <section class="brand-section-head"><div><p class="eyebrow">SUA JORNADA</p><h2>Escolha por onde começar</h2><p>Conteúdo organizado para manter sua preparação em movimento.</p></div><span class="brand-section-index">01 / 05</span></section>
     ${resumeBlock}<div class="stats-row brand-stats"><div class="stat"><b>${formatInt(grand.done)}</b><span>questões estudadas</span></div><div class="stat"><b>${formatPct(grand.accuracy)}</b><span>taxa de acerto</span></div><div class="stat"><b>${formatInt(grand.wrong)}</b><span>respostas incorretas</span></div></div><div class="subject-grid brand-subject-grid">${cards}</div>
-    <section class="brand-bottom"><div><p class="eyebrow">ACOMPANHE SUA EVOLUÇÃO</p><h2>Consistência gera resultado.</h2><p>Revise seu histórico, identifique pontos de melhoria e mantenha o foco no que importa.</p></div><a class="brand-cta" href="#/painel">Abrir painel <span>↗</span></a></section><div class="brand-data-note">Nesta versão, o progresso permanece salvo neste dispositivo. A sincronização segura por conta será habilitada após a integração de autenticação e banco de dados.</div><div class="section-head"><h2>Ferramentas</h2><a href="#/painel">Painel completo ↗</a></div><div class="actions"><button type="button" class="ghost" id="export">Exportar progresso</button><button type="button" class="ghost" id="import">Importar progresso</button></div>`;
+    <section class="brand-bottom"><div><p class="eyebrow">ACOMPANHE SUA EVOLUÇÃO</p><h2>Consistência gera resultado.</h2><p>Revise seu histórico, identifique pontos de melhoria e mantenha o foco no que importa.</p></div><a class="brand-cta" href="#/painel">Abrir painel <span>↗</span></a></section><div class="brand-data-note">${dataNote}</div><div class="section-head"><h2>Ferramentas</h2><a href="#/painel">Painel completo ↗</a></div><div class="actions"><button type="button" class="ghost" id="export">Exportar progresso</button><button type="button" class="ghost" id="import">Importar progresso</button></div>`;
   document.querySelector("#export").addEventListener("click", exportProgress);
   document.querySelector("#import").addEventListener("click", importProgress);
 }
@@ -620,7 +659,9 @@ async function choose(question, choice, route) {
     correct,
     scorable: Boolean(question.scorable),
     at: Date.now(),
+    attemptId: newAttemptId(),
   };
+  cloudHook("attempt", question.id, state.answers[question.id]);
   saveState();
   slide = "next";
   await render();
@@ -634,13 +675,16 @@ function revealOnly(question, route) {
     scorable: false,
     revealed: true,
     at: Date.now(),
+    attemptId: newAttemptId(),
   };
+  cloudHook("attempt", question.id, state.answers[question.id]);
   saveState();
   render();
 }
 
 function retryQuestion(question) {
   delete state.answers[question.id];
+  cloudHook("clearQuestion", question.id);
   saveState();
   render();
 }
@@ -712,6 +756,7 @@ function confirmReset(route, total) {
     Object.keys(state.answers).forEach((id) => {
       if (id.startsWith(prefix)) delete state.answers[id];
     });
+    cloudHook("clearLesson", route.subject, route.aula);
     saveState();
     render();
   }, { once: true });
@@ -737,6 +782,7 @@ function exportProgress() {
 }
 
 function importProgress() {
+  if (cloudHook("beforeImport") === false) return;
   const input = document.createElement("input");
   input.type = "file";
   input.accept = "application/json,.json";
@@ -826,6 +872,7 @@ function applyTheme(theme) {
   document.documentElement.dataset.theme = theme;
   state.theme = theme;
   saveState();
+  cloudHook("preferencesChanged");
   themeBtn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
   themeBtn.setAttribute("aria-label", theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro");
   const meta = document.querySelector('meta[name="theme-color"]');
@@ -837,6 +884,7 @@ function applyPalette(palette) {
   state.palette = allowed.includes(palette) ? palette : "blue";
   document.documentElement.dataset.palette = state.palette;
   saveState();
+  cloudHook("preferencesChanged");
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.content = themeColor();
 }
@@ -937,6 +985,73 @@ window.addEventListener("hashchange", () => {
   clearConfetti();
   render();
 });
+
+function loadStoredState(key) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== "object") return null;
+    data.v = 1;
+    data.answers = data.answers && typeof data.answers === "object" ? data.answers : {};
+    return normalizeResume(data);
+  } catch (error) {
+    return null;
+  }
+}
+
+function switchState(nextKey, nextState) {
+  if (typeof nextKey !== "string" || !nextKey) return;
+  const next = normalizeResume(nextState && typeof nextState === "object" ? nextState : {});
+  next.v = 1;
+  next.answers = next.answers && typeof next.answers === "object" ? next.answers : {};
+  next.theme = next.theme === "dark" || next.theme === "light"
+    ? next.theme
+    : (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  next.palette = ["blue", "graphite", "emerald"].includes(next.palette)
+    ? next.palette
+    : (["blue", "graphite", "emerald"].includes(state.palette) ? state.palette : "blue");
+  storageKey = nextKey;
+  state = next;
+  saveState();
+  applyPalette(state.palette);
+  applyTheme(state.theme);
+  render();
+}
+
+function setArchivedQuestionIds(ids) {
+  if (!Array.isArray(ids)) return;
+  const next = new Set(ids.filter((id) => typeof id === "string"));
+  let changed = next.size !== archivedQuestionIds.size;
+  if (!changed) {
+    for (const id of next) {
+      if (!archivedQuestionIds.has(id)) {
+        changed = true;
+        break;
+      }
+    }
+  }
+  archivedQuestionIds = next;
+  try {
+    localStorage.setItem(ARCHIVED_STORAGE_KEY, JSON.stringify([...next]));
+  } catch (error) {}
+  if (changed) render();
+}
+
+// Ponte usada pelo script de nuvem (carregado somente quando há um backend
+// configurado em config.js). O estado local continua sendo a fonte para o modo
+// offline; a nuvem troca de escopo por conta, nunca por userId enviado ao servidor.
+window.AprovadoApp = {
+  getState: () => state,
+  getStorageKey: () => storageKey,
+  loadStoredState,
+  switchState,
+  setArchivedQuestionIds,
+  getArchivedQuestionIds: () => [...archivedQuestionIds],
+  saveState,
+  render,
+  guestStorageKey: STORAGE_KEY,
+};
 
 applyPalette(state.palette || document.documentElement.dataset.palette || "blue");
 applyTheme(document.documentElement.dataset.theme || "light");

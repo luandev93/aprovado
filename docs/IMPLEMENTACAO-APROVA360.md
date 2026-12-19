@@ -1,5 +1,7 @@
 # Aprova360 — plano de implementação e decisões técnicas
 
+> **Revisão de escopo (17/12/2026):** o proprietário alterou a decisão de banco desta etapa para **Convex**. O plano PostgreSQL abaixo fica registrado como histórico das etapas 1–3 e dos requisitos que continuam válidos (isolamento, arquivamento lógico, histórico, acessibilidade e release manual). A arquitetura e a operação atuais estão em [`CONVEX-AUTENTICACAO-PROGRESSO.md`](CONVEX-AUTENTICACAO-PROGRESSO.md) e [`OPERACAO-CONVEX.md`](OPERACAO-CONVEX.md). O nome do produto no frontend atual é APROVADO.
+
 ## Estado e proteção
 - Branch de trabalho: `feat/aprova360-foundation-2026-12`.
 - `main` e GitHub Pages de produção não devem ser alterados durante o desenvolvimento.

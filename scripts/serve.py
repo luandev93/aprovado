@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serve public/ at /Aprova360/ so the Pages base path can be checked locally."""
+"""Serve public/ at /aprovado/ so the Pages base path can be checked locally."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlparse
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "public"))
-PREFIX = "/Aprova360"
+PREFIX = "/aprovado"
 TYPES = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",

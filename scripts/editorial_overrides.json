@@ -1,0 +1,294 @@
+{
+  "farmacia:00:4": {
+    "gabarito": "E",
+    "gabaritoRaw": "E",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "farmacia:00:5": {
+    "gabarito": "D",
+    "gabaritoRaw": "D",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "farmacia:00:8": {
+    "gabarito": "A",
+    "gabaritoRaw": "A",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "farmacia:03:14": {
+    "gabarito": "D",
+    "gabaritoRaw": "D",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "farmacia:07:8": {
+    "gabarito": "B",
+    "gabaritoRaw": "B",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "farmacia:09:1": {
+    "gabarito": "ERRADO",
+    "gabaritoRaw": "ERRADO",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão."
+  },
+  "farmacia:09:3": {
+    "gabarito": "E",
+    "gabaritoRaw": "E",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "farmacia:09:5": {
+    "gabarito": "A",
+    "gabaritoRaw": "A",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "farmacia:09:15": {
+    "gabarito": "C",
+    "gabaritoRaw": "C",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "farmacia:18:2": {
+    "gabarito": "E",
+    "gabaritoRaw": "E",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "farmacia:18:9": {
+    "gabarito": "ERRADO",
+    "gabaritoRaw": "ERRADO",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão."
+  },
+  "farmacia:19:5": {
+    "gabarito": "B",
+    "gabaritoRaw": "B",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "farmacia:19:7": {
+    "gabarito": "B",
+    "gabaritoRaw": "B",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "farmacia:19:13": {
+    "gabarito": "E",
+    "gabaritoRaw": "E",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "farmacia:21:1": {
+    "gabarito": "D",
+    "gabaritoRaw": "D",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada já existente no próprio registro; não foi criada nova justificativa.",
+    "scorable": true
+  },
+  "farmacia:23:2": {
+    "gabarito": "ERRADO",
+    "gabaritoRaw": "ERRADO",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão."
+  },
+  "farmacia:23:11": {
+    "gabarito": "D",
+    "gabaritoRaw": "D",
+    "gabaritoNote": "Gabarito D confirmado em banco de questões da prova FGV/PC-AM 2022; a morfina pode liberar histamina de mastócitos, causando urticária e vasodilatação.",
+    "scorable": true,
+    "comment": "a) ERRADO - A morfina tem efeito no trato gastrointestinal em causar a constipação, logo não é indicada para esse tratamento. Este efeito não diminui com o uso contínuo do fármaco, isto é, não ocorre\n\nComplemento do gabarito: alternativa D. A morfina pode induzir liberação de histamina por mastócitos, explicando efeitos como urticária e vasodilatação."
+  },
+  "farmacia:24:4": {
+    "gabarito": "E",
+    "gabaritoRaw": "E",
+    "gabaritoNote": "Gabarito oficial IADES, prova Tipo U, questão 24. O comentário preexistente contém indicações conflitantes (A e D); prevalece o gabarito oficial.",
+    "scorable": true,
+    "comment": "A alternativa A está correta, pois o preparo de doses unitárias e a unitarização de doses contribuem para a redução de custos. Além disso, a rastreabilidade deve ser garantida por meio de procedimentos definidos e de registro das atividades. A alternativa B está incorreta, pois a manipulação oficinal ainda é uma prática utilizada na farmácia hospitalar, apesar dos custos de implantação de laboratório e da disponibilidade de formulações personalizadas no mercado. A alternativa C está incorreta, pois as habilidades necessárias para a manipulação de nutrição parenteral envolvem mais do que apenas a formulação e o preparo das bolsas. O farmacêutico também é responsável por avaliar a adequação das formulações conforme a necessidade de cada paciente. A alternativa D está correta, pois a manipulação de antineoplásicos requer uma avaliação prévia das prescrições, verificando a dose e os diluentes a serem utilizados de acordo com os protocolos de tratamento. Após essa análise, o farmacêutico pode delegar a manipulação do medicamento ao auxiliar de farmácia sob sua supervisão.\n\nNota de conferência editorial: o gabarito oficial do IADES para a prova Tipo U, questão 24, é E. O comentário anterior contém marcações conflitantes de alternativas corretas e não deve ser usado para substituir o gabarito oficial."
+  },
+  "farmacia:24:13": {
+    "gabarito": "E",
+    "gabaritoRaw": "E",
+    "gabaritoNote": "Gabarito oficial FCC, PM-AP 2018, prova Tipo 1, questão 34. O comentário anterior marca B e E como corretas; a chave oficial é E.",
+    "scorable": true,
+    "comment": "A alternativa A está incorreta, pois afirma que a projeção será mais correta quanto menor o período considerado para coleta dos dados. Na verdade, a projeção será mais precisa e confiável quanto maior for o período de coleta de dados. Isso ocorre porque um período maior permite uma análise mais abrangente do comportamento da demanda, levando em conta possíveis flutuações e variações sazonais. A alternativa B está incorreta: a afirmação generaliza que ampliar o período de coleta necessariamente reduz a precisão, o que não é a limitação conceitual apontada pela questão. A média móvel é um método simples de cálculo e não exige informatização. A alternativa C está incorreta, pois menciona que a projeção por média móvel é complexa e requer informatização dos dados. Na verdade, a média móvel é um método relativamente simples e não necessariamente depende de informatização dos dados. É possível calcular manualmente utilizando os registros de utilização do medicamento. A alternativa D está incorreta, pois menciona que a projeção por média móvel leva em conta o crescimento vegetativo da população. Na verdade, a média móvel considera apenas a média de consumo do medicamento ao longo do tempo e não está diretamente relacionada ao crescimento populacional.\n\nA alternativa E é a correta segundo o gabarito oficial, pois menciona uma desvantagem da projeção por média móvel, que é o pressuposto de que não existirá flutuação de demanda. A média móvel assume que a demanda será relativamente constante ao longo do período considerado, o que pode não refletir a realidade em casos de flutuações sazonais ou eventos imprevisíveis."
+  },
+  "farmacia:26:4": {
+    "gabarito": "E",
+    "gabaritoRaw": "E",
+    "gabaritoNote": "Gabarito oficial IADES, prova Tipo U, questão 24. O comentário preexistente contém indicações conflitantes (A e D); prevalece o gabarito oficial.",
+    "scorable": true,
+    "comment": "A alternativa A está correta, pois o preparo de doses unitárias e a unitarização de doses contribuem para a redução de custos. Além disso, a rastreabilidade deve ser garantida por meio de procedimentos definidos e de registro das atividades. A alternativa B está incorreta, pois a manipulação oficinal ainda é uma prática utilizada na farmácia hospitalar, apesar dos custos de implantação de laboratório e da disponibilidade de formulações personalizadas no mercado. A alternativa C está incorreta, pois as habilidades necessárias para a manipulação de nutrição parenteral envolvem mais do que apenas a formulação e o preparo das bolsas. O farmacêutico também é responsável por avaliar a adequação das formulações conforme a necessidade de cada paciente. A alternativa D está correta, pois a manipulação de antineoplásicos requer uma avaliação prévia das prescrições, verificando a dose e os diluentes a serem utilizados de acordo com os protocolos de tratamento. Após essa análise, o farmacêutico pode delegar a manipulação do medicamento ao auxiliar de farmácia sob sua supervisão.\n\nNota de conferência editorial: o gabarito oficial do IADES para a prova Tipo U, questão 24, é E. O comentário anterior contém marcações conflitantes de alternativas corretas e não deve ser usado para substituir o gabarito oficial."
+  },
+  "farmacia:26:13": {
+    "gabarito": "E",
+    "gabaritoRaw": "E",
+    "gabaritoNote": "Gabarito oficial FCC, PM-AP 2018, prova Tipo 1, questão 34. O comentário anterior marca B e E como corretas; a chave oficial é E.",
+    "scorable": true,
+    "comment": "A alternativa A está incorreta, pois afirma que a projeção será mais correta quanto menor o período considerado para coleta dos dados. Na verdade, a projeção será mais precisa e confiável quanto maior for o período de coleta de dados. Isso ocorre porque um período maior permite uma análise mais abrangente do comportamento da demanda, levando em conta possíveis flutuações e variações sazonais. A alternativa B está incorreta: a afirmação generaliza que ampliar o período de coleta necessariamente reduz a precisão, o que não é a limitação conceitual apontada pela questão. A média móvel é um método simples de cálculo e não exige informatização. A alternativa C está incorreta, pois menciona que a projeção por média móvel é complexa e requer informatização dos dados. Na verdade, a média móvel é um método relativamente simples e não necessariamente depende de informatização dos dados. É possível calcular manualmente utilizando os registros de utilização do medicamento. A alternativa D está incorreta, pois menciona que a projeção por média móvel leva em conta o crescimento vegetativo da população. Na verdade, a média móvel considera apenas a média de consumo do medicamento ao longo do tempo e não está diretamente relacionada ao crescimento populacional.\n\nA alternativa E é a correta segundo o gabarito oficial, pois menciona uma desvantagem da projeção por média móvel, que é o pressuposto de que não existirá flutuação de demanda. A média móvel assume que a demanda será relativamente constante ao longo do período considerado, o que pode não refletir a realidade em casos de flutuações sazonais ou eventos imprevisíveis."
+  },
+  "farmacia:33:5": {
+    "gabarito": "CERTO",
+    "gabaritoRaw": "CERTO",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão."
+  },
+  "farmacia:33:6": {
+    "gabarito": "B",
+    "gabaritoRaw": "B",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "informatica:00:23": {
+    "gabaritoRaw": "ANULADA",
+    "gabaritoNote": "Questão anulada pela banca; mantida sem pontuação."
+  },
+  "informatica:03:80": {
+    "gabarito": "CERTO",
+    "gabaritoRaw": "CERTO",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão."
+  },
+  "informatica:05:30": {
+    "gabarito": "D",
+    "gabaritoRaw": "D",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "informatica:07:46": {
+    "gabarito": "A",
+    "gabaritoRaw": "A",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "informatica:07:47": {
+    "gabarito": "C",
+    "gabaritoRaw": "C",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "informatica:09:40": {
+    "gabarito": "D",
+    "gabaritoRaw": "D",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão."
+  },
+  "informatica:11:18": {
+    "gabarito": "CERTO",
+    "gabaritoRaw": "CERTO",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão."
+  },
+  "informatica:11:25": {
+    "gabarito": "E",
+    "gabaritoRaw": "E",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "informatica:14:4": {
+    "gabarito": "A",
+    "gabaritoRaw": "A",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "informatica:14:112": {
+    "gabaritoRaw": "ANULADA",
+    "gabaritoNote": "Questão anulada pela banca por erro de redação do item; mantida sem pontuação."
+  },
+  "informatica:14:130": {
+    "gabarito": "D",
+    "gabaritoRaw": "D",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "portugues:02:102": {
+    "gabarito": "I: CERTO; II: ERRADO",
+    "gabaritoRaw": "I: CERTO; II: ERRADO",
+    "gabaritoNote": "Resposta recuperada da resolução comentada existente no registro da questão."
+  },
+  "portugues:03:99": {
+    "gabarito": "D",
+    "gabaritoRaw": "D",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "portugues:04:40": {
+    "gabarito": "D",
+    "gabaritoRaw": "D",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "portugues:06:1": {
+    "gabarito": "E",
+    "gabaritoRaw": "E",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "portugues:07:1": {
+    "gabarito": "A",
+    "gabaritoRaw": "A",
+    "gabaritoNote": "Gabarito recuperado da resolução comentada já existente no próprio registro; não foi criada nova justificativa.",
+    "scorable": true
+  },
+  "portugues:09:18": {
+    "gabarito": "CERTO",
+    "gabaritoRaw": "CERTO",
+    "gabaritoNote": "Resposta recuperada da resolução comentada existente no registro da questão."
+  },
+  "portugues:09:27": {
+    "gabarito": "CERTO",
+    "gabaritoRaw": "CERTO",
+    "gabaritoNote": "Resposta recuperada da resolução comentada existente no registro da questão."
+  },
+  "portugues:13:103": {
+    "gabarito": "CERTO",
+    "gabaritoRaw": "CERTO",
+    "gabaritoNote": "Resposta recuperada da resolução comentada existente no registro da questão."
+  },
+  "portugues:14:73": {
+    "gabarito": "EEEEE",
+    "gabaritoRaw": "EEEEE",
+    "gabaritoNote": "Resposta recuperada da resolução comentada existente no registro da questão."
+  },
+  "portugues:14:208": {
+    "gabarito": "A",
+    "gabaritoRaw": "A",
+    "gabaritoNote": "O comentário existente informa expressamente que o gabarito oficial foi a letra A; a referência textual aos itens contém uma inconsistência de redação que fica sinalizada para revisão.",
+    "scorable": true
+  },
+  "raciocinio:00:74": {
+    "gabarito": "CERTO",
+    "gabaritoRaw": "CERTO",
+    "gabaritoNote": "Resposta recuperada da equivalência lógica demonstrada no comentário existente: o antecedente reúne as duas condições por conjunção e a conclusão é o consequente.",
+    "comment": "Vamos nos concentrar na proposição P4 original. Podemos identificar que há ao menos um condicional nela, por conta da presença do conectivo \"se...então\".\n\nP4: \"Se o atual aquecimento global é apenas mais um ciclo do fenômeno, como a presença humana no planeta é recente, então a presença humana no planeta não é causadora do atual aquecimento global.\"\n\nPorém, uma dúvida que pode surgir é: e aquele \"como\"? Seria esse \"como\" uma condicional da forma não usual \"como... então\"? Será que a frase \"como a presença humana no planeta é recente\" pode ser ignorada?\n\nPara resolver o problema, nessa questão devemos nos recordar que o termo proposição é usado para se referir ao significado das orações.\n\nObserve que o antecedente é composto por duas causas: “o atual aquecimento global é apenas mais um ciclo do fenômeno” e “a presença humana no planeta é recente”.\n\nA consequência dessas duas causas, que é o consequente da condicional, é: “a presença humana no planeta não é causadora do atual aquecimento global. ”\n\nNesse caso, a proposição P4 pode ser reescrita da seguinte forma:\n\nP4:“Se [o atual aquecimento global é apenas mais um ciclo do fenômeno, como a presença humana no\n\nplaneta é recente], então [a presença humana no planeta não é causadora do atual aquecimento global].”\n\nP4:“Se [(o atual aquecimento global é apenas mais um ciclo do fenômeno) e (a presença humana no planeta é recente)], então [a presença humana no planeta não é causadora do atual aquecimento global].”\n\nOutra forma de se escrever esse condicional é utilizar a forma “Como p, q”:\n\nP4:“Como [(o atual aquecimento global é apenas mais um ciclo do fenômeno) e (a presença humana no\n\nConclusão: CERTO. A expressão “como p e q, r” preserva o antecedente conjuntivo (p ∧ q) e o consequente r do condicional original."
+  },
+  "raciocinio:00:262": {
+    "gabarito": "D",
+    "gabaritoRaw": "D",
+    "gabaritoNote": "Resposta confirmada por resolução da questão CESPE/MME/2013: trata-se de uma proposição simples, representada por P.",
+    "scorable": true,
+    "comment": "*(Questão presente apenas na lista sem comentários.)*\n\nGabarito: D (P). Embora o enunciado seja extenso, ele expressa uma única proposição: a locução verbal “estão sendo substituídas” não une duas proposições independentes. Portanto, a frase inteira é representada por P."
+  },
+  "raciocinio:01:32": {
+    "gabarito": "C",
+    "gabaritoRaw": "C",
+    "gabaritoNote": "Resposta recuperada da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "raciocinio:02:8": {
+    "gabarito": "D",
+    "gabaritoRaw": "D",
+    "gabaritoNote": "Resposta recuperada da resolução comentada existente no registro da questão.",
+    "scorable": true
+  },
+  "raciocinio:09:200": {
+    "gabarito": "A",
+    "gabaritoRaw": "A",
+    "gabaritoNote": "Resposta obtida por cálculo direto a partir dos dados e alternativas do enunciado.",
+    "scorable": true,
+    "comment": "*(Questão presente apenas na lista sem comentários.)*\n\nGabarito: A. Do total de 120 pessoas, 50 são adultos; restam 70 jovens e idosos na razão 2:5, portanto 20 jovens e 50 idosos. Há 90 vacinados e 30 não vacinados. Entre os vacinados, 30 são adultos (1/3 de 90) e 45 são idosos (metade de 90); assim, 20 adultos não foram vacinados."
+  },
+  "raciocinio:09:201": {
+    "gabarito": "E",
+    "gabaritoRaw": "E",
+    "gabaritoNote": "Gabarito confirmado em resolução publicada da questão VUNESP/Prefeitura de São Bernardo do Campo/2023.",
+    "scorable": true,
+    "comment": "*(Questão presente apenas na lista sem comentários.)*\n\nGabarito: E (98.000). Se M/F = 15/49 e M + F = 128.000, então 64/49 × F = 128.000; logo F = 128.000 × 49/64 = 98.000."
+  }
+}

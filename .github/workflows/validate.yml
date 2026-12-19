@@ -1,8 +1,7 @@
-name: Validate Aprova360
+name: Validate APROVADO
 
 on:
   pull_request:
-    branches: [main]
   push:
     branches-ignore: [main]
 
@@ -29,24 +28,44 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
+
+      - name: Install Node dependencies
+        run: npm ci
 
       - name: Validate Python syntax
         run: python -m py_compile scripts/*.py
 
       - name: Validate JavaScript syntax
-        run: node --check public/js/app.js
+        run: |
+          node --check public/js/app.js
+          node --check public/js/brand.js
+          node --check public/js/cloud-loader.js
+          node --check public/js/cloud.bundle.js
+          node --check public/config.js
+
+      - name: Type-check Convex backend
+        run: npm run typecheck
+
+      - name: Ensure the generated cloud bundle is up to date
+        run: |
+          npm run cloud:build
+          git diff --exit-code -- public/js/cloud.bundle.js
 
       - name: Validate JSON files
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
-          files = list(Path("public").rglob("*.json"))
+          files = list(Path("public").rglob("*.json")) + [Path("scripts/editorial_overrides.json")]
           for path in files:
               with path.open(encoding="utf-8") as stream:
                   json.load(stream)
           print(f"{len(files)} arquivos JSON válidos.")
           PY
+
+      - name: Unit, integrity and parser reproducibility tests
+        run: npm test
 
       - name: Find unresolved answer markers
         run: python scripts/audit_question_completeness.py --output "${{ runner.temp }}/editorial-audit.json"
@@ -54,7 +73,7 @@ jobs:
       - name: Upload editorial audit
         uses: actions/upload-artifact@v4
         with:
-          name: aprova360-editorial-audit
+          name: aprovado-editorial-audit
           path: ${{ runner.temp }}/editorial-audit.json
           if-no-files-found: error
           retention-days: 30

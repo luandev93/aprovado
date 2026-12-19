@@ -12,13 +12,11 @@
         "n": 0,
         "title": "Farmacocinética",
         "count": 40,
-        "scorable": 37,
+        "scorable": 40,
         "types": {
           "mc": 40
         },
-        "reasons": {
-          "nao_explicitado": 3
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -60,13 +58,11 @@
         "n": 3,
         "title": "Farmacologia e Farmacoterapia da Dor e Inflamação",
         "count": 52,
-        "scorable": 51,
+        "scorable": 52,
         "types": {
           "mc": 52
         },
-        "reasons": {
-          "nao_explicitado": 1
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -125,13 +121,11 @@
         "n": 7,
         "title": "Lei 3.820/1960, Decreto 85.878/1981 e Resolução 724/2022",
         "count": 43,
-        "scorable": 42,
+        "scorable": 43,
         "types": {
           "mc": 43
         },
-        "reasons": {
-          "nao_explicitado": 1
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -157,13 +151,13 @@
         "n": 9,
         "title": "Boas Práticas de Manipulação de Preparações Magistrais e Oficinais",
         "count": 35,
-        "scorable": 31,
+        "scorable": 34,
         "types": {
           "open": 1,
           "mc": 34
         },
         "reasons": {
-          "nao_explicitado": 4,
+          "nao_explicitado": 1,
           "letra_acrescentada": 1
         },
         "unresolvedTexto": [],
@@ -305,14 +299,14 @@
         "n": 18,
         "title": "Conceitos Básicos em Toxicologia",
         "count": 47,
-        "scorable": 45,
+        "scorable": 46,
         "types": {
           "mc": 35,
           "open": 1,
           "ce": 11
         },
         "reasons": {
-          "nao_explicitado": 2
+          "nao_explicitado": 1
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -324,14 +318,12 @@
         "n": 19,
         "title": "Intoxicação e Toxicocinética",
         "count": 52,
-        "scorable": 49,
+        "scorable": 52,
         "types": {
           "ce": 10,
           "mc": 42
         },
-        "reasons": {
-          "nao_explicitado": 3
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -358,14 +350,12 @@
         "n": 21,
         "title": "Toxicologia Social",
         "count": 34,
-        "scorable": 33,
+        "scorable": 34,
         "types": {
           "mc": 23,
           "ce": 11
         },
-        "reasons": {
-          "nao_explicitado": 1
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -394,14 +384,14 @@
         "n": 23,
         "title": "Barbitúricos, Benzodiazepínicos e Opiáceos/Opioides",
         "count": 63,
-        "scorable": 61,
+        "scorable": 62,
         "types": {
           "mc": 44,
           "open": 1,
           "ce": 18
         },
         "reasons": {
-          "nao_explicitado": 2
+          "nao_explicitado": 1
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -413,14 +403,12 @@
         "n": 24,
         "title": "Cálculos em Farmácia Hospitalar",
         "count": 42,
-        "scorable": 40,
+        "scorable": 42,
         "types": {
           "mc": 39,
           "ce": 3
         },
-        "reasons": {
-          "nao_explicitado": 2
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -446,13 +434,11 @@
         "n": 26,
         "title": "Farmácia Hospitalar – Farmacotécnica",
         "count": 16,
-        "scorable": 14,
+        "scorable": 16,
         "types": {
           "mc": 16
         },
-        "reasons": {
-          "nao_explicitado": 2
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -568,14 +554,14 @@
         "n": 33,
         "title": "Lei nº 6.360/76 e Decreto nº 8.077/13",
         "count": 26,
-        "scorable": 24,
+        "scorable": 25,
         "types": {
           "ce": 8,
           "mc": 17,
           "open": 1
         },
         "reasons": {
-          "nao_explicitado": 2
+          "nao_explicitado": 1
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -615,7 +601,7 @@
         "anomalyCount": 0
       }
     ],
-    "scorable": 1267,
+    "scorable": 1286,
     "unresolvedTexto": 0,
     "missingComment": 4,
     "anomalyCount": 0,
@@ -692,14 +678,12 @@
         "n": 3,
         "title": "Pronomes e Colocação Pronominal",
         "count": 103,
-        "scorable": 102,
+        "scorable": 103,
         "types": {
           "ce": 49,
           "mc": 54
         },
-        "reasons": {
-          "nao_explicitado": 1
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -710,7 +694,7 @@
         "n": 4,
         "title": "Verbos (Tempos e Modos, Formas Nominais, Transitividade, Classificação)",
         "count": 138,
-        "scorable": 135,
+        "scorable": 136,
         "types": {
           "ce": 61,
           "mc": 75,
@@ -718,7 +702,6 @@
         },
         "reasons": {
           "imagem": 2,
-          "nao_explicitado": 1,
           "letra_acrescentada": 1
         },
         "unresolvedTexto": [],
@@ -747,14 +730,13 @@
         "n": 6,
         "title": "Formação de Palavras",
         "count": 61,
-        "scorable": 59,
+        "scorable": 60,
         "types": {
           "mc": 50,
           "ce": 10,
           "open": 1
         },
         "reasons": {
-          "nao_explicitado": 1,
           "sem_alternativas": 1
         },
         "unresolvedTexto": [],
@@ -775,14 +757,12 @@
         "n": 7,
         "title": "Sintaxe – Funções Sintáticas; Frase, Oração e Período",
         "count": 115,
-        "scorable": 114,
+        "scorable": 115,
         "types": {
           "mc": 59,
           "ce": 56
         },
-        "reasons": {
-          "nao_explicitado": 1
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -915,7 +895,7 @@
         "n": 14,
         "title": "Tipologia Textual, Funções da Linguagem e Interpretação de Textos",
         "count": 223,
-        "scorable": 219,
+        "scorable": 220,
         "types": {
           "mc": 169,
           "ce": 51,
@@ -924,7 +904,7 @@
         },
         "reasons": {
           "imagem": 2,
-          "nao_explicitado": 2
+          "nao_explicitado": 1
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -962,7 +942,7 @@
         "anomalyCount": 0
       }
     ],
-    "scorable": 2041,
+    "scorable": 2046,
     "unresolvedTexto": 0,
     "missingComment": 0,
     "anomalyCount": 2,
@@ -988,8 +968,7 @@
           "mc": 52
         },
         "reasons": {
-          "nao_explicitado": 1,
-          "anulada": 1
+          "anulada": 2
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -1083,14 +1062,12 @@
         "n": 5,
         "title": "Segurança da Informação – Malwares, Ataques e Golpes",
         "count": 128,
-        "scorable": 127,
+        "scorable": 128,
         "types": {
           "mc": 95,
           "ce": 33
         },
-        "reasons": {
-          "nao_explicitado": 1
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -1120,15 +1097,14 @@
         "n": 7,
         "title": "Microsoft Excel",
         "count": 225,
-        "scorable": 222,
+        "scorable": 224,
         "types": {
           "mc": 212,
           "image": 1,
           "ce": 12
         },
         "reasons": {
-          "imagem": 1,
-          "nao_explicitado": 2
+          "imagem": 1
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -1197,7 +1173,7 @@
         "n": 11,
         "title": "Microsoft PowerPoint",
         "count": 76,
-        "scorable": 73,
+        "scorable": 74,
         "types": {
           "mc": 66,
           "ce": 8,
@@ -1205,7 +1181,7 @@
           "image": 1
         },
         "reasons": {
-          "nao_explicitado": 3
+          "nao_explicitado": 2
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -1249,14 +1225,14 @@
         "n": 14,
         "title": "Hardware",
         "count": 227,
-        "scorable": 224,
+        "scorable": 226,
         "types": {
           "mc": 169,
           "ce": 57,
           "open": 1
         },
         "reasons": {
-          "nao_explicitado": 3
+          "anulada": 1
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -1281,7 +1257,7 @@
         "anomalyCount": 0
       }
     ],
-    "scorable": 2720,
+    "scorable": 2726,
     "unresolvedTexto": 0,
     "missingComment": 1,
     "anomalyCount": 1,
@@ -1301,31 +1277,12 @@
         "n": 0,
         "title": "Lógica de Proposições – Proposições, Conectivos, Tabela-Verdade, Tautologia",
         "count": 262,
-        "scorable": 259,
+        "scorable": 260,
         "types": {
           "ce": 68,
           "mc": 192,
           "image": 1,
           "open": 1
-        },
-        "reasons": {
-          "nao_explicitado": 3
-        },
-        "unresolvedTexto": [],
-        "emptyStatement": [],
-        "missingComment": [],
-        "anomalies": [],
-        "anomalyCount": 0
-      },
-      {
-        "n": 1,
-        "title": "Equivalências Lógicas e Álgebra de Proposições",
-        "count": 164,
-        "scorable": 162,
-        "types": {
-          "mc": 131,
-          "ce": 32,
-          "image": 1
         },
         "reasons": {
           "nao_explicitado": 2
@@ -1337,17 +1294,34 @@
         "anomalyCount": 0
       },
       {
-        "n": 2,
-        "title": "Diagramas Lógicos, Proposições Quantificadas e Validade de Argumentos",
-        "count": 85,
-        "scorable": 84,
+        "n": 1,
+        "title": "Equivalências Lógicas e Álgebra de Proposições",
+        "count": 164,
+        "scorable": 163,
         "types": {
-          "mc": 68,
-          "ce": 17
+          "mc": 131,
+          "ce": 32,
+          "image": 1
         },
         "reasons": {
           "nao_explicitado": 1
         },
+        "unresolvedTexto": [],
+        "emptyStatement": [],
+        "missingComment": [],
+        "anomalies": [],
+        "anomalyCount": 0
+      },
+      {
+        "n": 2,
+        "title": "Diagramas Lógicos, Proposições Quantificadas e Validade de Argumentos",
+        "count": 85,
+        "scorable": 85,
+        "types": {
+          "mc": 68,
+          "ce": 17
+        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -1501,14 +1475,12 @@
         "n": 9,
         "title": "Frações, Razão, Proporção e Proporcionalidade",
         "count": 201,
-        "scorable": 199,
+        "scorable": 201,
         "types": {
           "mc": 182,
           "ce": 19
         },
-        "reasons": {
-          "nao_explicitado": 2
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -1615,7 +1587,7 @@
         "anomalyCount": 0
       }
     ],
-    "scorable": 1811,
+    "scorable": 1816,
     "unresolvedTexto": 0,
     "missingComment": 19,
     "anomalyCount": 2,

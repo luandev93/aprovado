@@ -1,9 +1,11 @@
 {
-  "version": "aprovado-brand-20261217",
+  "version": "f7e2e502aad54072",
   "files": [
     ".nojekyll",
     "brand-mark.svg",
+    "config.js",
     "css/app.css",
+    "css/auth.css",
     "css/brand.css",
     "data/farmacia/aula-00.json",
     "data/farmacia/aula-01.json",
@@ -105,6 +107,7 @@
     "data/raciocinio/aula-14.json",
     "data/raciocinio/aula-15.json",
     "data/raciocinio/index.json",
+    "favicon.svg",
     "icons/apple-touch-icon.png",
     "icons/icon-192.png",
     "icons/icon-512.png",
@@ -113,6 +116,8 @@
     "index.html",
     "js/app.js",
     "js/brand.js",
+    "js/cloud-loader.js",
+    "js/cloud.bundle.js",
     "manifest.json",
     "version.js"
   ]

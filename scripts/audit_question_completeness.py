@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find only explicit unavailable-answer markers in Aprova360 questions.
+"""Find only explicit unavailable-answer markers in APROVADO questions.
 
 Questions whose source is explicitly an image in the original PDF are reported
 as pending-source exceptions; they are not silently marked as answered.
