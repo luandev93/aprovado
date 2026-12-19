@@ -39,6 +39,8 @@ function summaryOf(simulation: Doc<"simulations">) {
     correctCount: simulation.correctCount,
     wrongCount: simulation.wrongCount,
     startedAt: simulation.startedAt,
+    durationMinutes: simulation.durationMinutes,
+    deadlineAt: simulation.deadlineAt,
     completedAt: simulation.completedAt,
   };
 }
@@ -52,17 +54,23 @@ export const start = mutation({
   args: {
     title: v.optional(v.string()),
     questionIds: v.array(v.string()),
+    durationMinutes: v.optional(v.number()),
   },
   returns: v.object({
     simulationId: v.id("simulations"),
     questionCount: v.number(),
     status: v.literal("in_progress"),
     startedAt: v.number(),
+    deadlineAt: v.optional(v.number()),
   }),
   handler: async (ctx, args) => {
     const user = await requireUser(ctx);
     if (args.questionIds.length < 1 || args.questionIds.length > MAX_QUESTIONS) {
       fail("INVALID_QUESTION_COUNT", { maximum: MAX_QUESTIONS });
+    }
+    const durationMinutes = args.durationMinutes ?? 0;
+    if (!Number.isInteger(durationMinutes) || durationMinutes < 0 || durationMinutes > 180) {
+      fail("INVALID_DURATION", { minimum: 0, maximum: 180 });
     }
     const uniqueIds = new Set(args.questionIds);
     if (uniqueIds.size !== args.questionIds.length) {
@@ -86,6 +94,7 @@ export const start = mutation({
     }
 
     const now = Date.now();
+    const deadlineAt = durationMinutes > 0 ? now + durationMinutes * 60_000 : undefined;
     const simulationId = await ctx.db.insert("simulations", {
       userId: user._id,
       title,
@@ -96,6 +105,8 @@ export const start = mutation({
       correctCount: 0,
       wrongCount: 0,
       startedAt: now,
+      durationMinutes,
+      deadlineAt,
       updatedAt: now,
     });
     return {
@@ -103,6 +114,7 @@ export const start = mutation({
       questionCount: args.questionIds.length,
       status: "in_progress" as const,
       startedAt: now,
+      deadlineAt,
     };
   },
 });
@@ -178,6 +190,10 @@ export const submitAnswer = mutation({
         answeredAt,
         duplicate: true,
       };
+    }
+
+    if (simulation.deadlineAt !== undefined && now >= simulation.deadlineAt) {
+      fail("SIMULATION_TIME_EXPIRED", { deadlineAt: simulation.deadlineAt });
     }
 
     const order = simulation.questionIds.indexOf(args.questionId) + 1;

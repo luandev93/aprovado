@@ -215,6 +215,26 @@ export function createCloudRuntime(config) {
     return await convex.query(api.progress.getMyHistory, { limit });
   }
 
+  async function startSimulation(payload) {
+    return await convex.mutation(api.simulations.start, payload);
+  }
+
+  async function submitSimulationAnswer(payload) {
+    return await convex.mutation(api.simulations.submitAnswer, payload);
+  }
+
+  async function finishSimulation(simulationId) {
+    return await convex.mutation(api.simulations.finish, { simulationId });
+  }
+
+  async function listMySimulations(limit = 20) {
+    return await convex.query(api.simulations.listMine, { limit });
+  }
+
+  async function getMySimulation(simulationId) {
+    return await convex.query(api.simulations.getMine, { simulationId });
+  }
+
   function connectionState() {
     return convex.connectionState();
   }
@@ -242,6 +262,11 @@ export function createCloudRuntime(config) {
     getMyState,
     syncProgress,
     getMyHistory,
+    startSimulation,
+    submitSimulationAnswer,
+    finishSimulation,
+    listMySimulations,
+    getMySimulation,
     connectionState,
     subscribeConnectionState,
     close,

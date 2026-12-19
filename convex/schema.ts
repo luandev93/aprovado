@@ -158,6 +158,8 @@ export default defineSchema({
     correctCount: v.number(),
     wrongCount: v.number(),
     startedAt: v.number(),
+    durationMinutes: v.optional(v.number()),
+    deadlineAt: v.optional(v.number()),
     completedAt: v.optional(v.number()),
     updatedAt: v.number(),
   })

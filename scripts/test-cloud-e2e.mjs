@@ -355,6 +355,41 @@ async function main() {
     );
   });
 
+  await step("simulado cronometrado persiste no servidor e retoma após recarregar", async () => {
+    await page.locator("#aprovado-sim-button").click();
+    await page.waitForSelector("#sim-quantity");
+    await page.locator("#sim-subject").selectOption("farmacia");
+    await page.locator("#sim-quantity").selectOption("5");
+    await page.locator("#sim-duration").selectOption("30");
+    await page.getByRole("button", { name: "Iniciar simulado" }).click();
+    await page.waitForSelector(".sim-question");
+    await page.locator(".sim-option").first().click();
+    await page.waitForFunction(() => /Resposta (correta|incorreta)/.test(document.querySelector(".sim-note")?.textContent || ""));
+
+    const client = await signIn(usernameA);
+    const inProgress = (await client.query("simulations:listMine", { limit: 10 }))
+      .find((item) => item.status === "in_progress");
+    assert.ok(inProgress, "simulado deve existir no histórico da conta");
+    assert.equal(inProgress.questionCount, 5);
+    assert.equal(inProgress.durationMinutes, 30);
+    assert.equal(inProgress.deadlineAt, inProgress.startedAt + 30 * 60_000);
+
+    await page.reload({ waitUntil: "networkidle" });
+    await page.waitForSelector("#aprovado-sim-button", { timeout: 20000 });
+    await waitForHeader(`label.includes("${usernameA}")`);
+    await page.locator("#aprovado-sim-button").click();
+    await page.waitForSelector("#sim-quantity");
+    await page.getByRole("button", { name: "Retomar" }).click();
+    await page.waitForFunction(() => document.querySelector(".sim-kpis")?.textContent?.includes("Questão 2 de 5"));
+    await page.getByRole("button", { name: "Finalizar prova" }).click();
+    await page.waitForSelector(".sim-wrap h1");
+    await page.waitForFunction(() => document.querySelector(".sim-wrap h1")?.textContent === "Resultado do simulado");
+    const completed = (await client.query("simulations:listMine", { limit: 10 }))
+      .find((item) => item.simulationId === inProgress.simulationId);
+    assert.equal(completed?.status, "completed");
+    assert.equal(completed?.answeredCount, 1);
+  });
+
   await step("recarregar mantém a sessão e a projeção da conta", async () => {
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector("#cloud-account-button", { timeout: 20000 });

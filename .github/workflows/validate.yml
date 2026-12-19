@@ -43,6 +43,8 @@ jobs:
           node --check public/js/cloud-loader.js
           node --check public/js/cloud.bundle.js
           node --check public/config.js
+          node --check scripts/test-convex-local.mjs
+          node --check scripts/test-cloud-e2e.mjs
 
       - name: Type-check Convex backend
         run: npm run typecheck
@@ -51,6 +53,11 @@ jobs:
         run: |
           npm run cloud:build
           git diff --exit-code -- public/js/cloud.bundle.js
+
+      - name: Ensure generated content and PWA cache are up to date
+        run: |
+          python scripts/parse_questions.py
+          git diff --exit-code -- public/data public/sw.js public/version.js
 
       - name: Validate JSON files
         run: |

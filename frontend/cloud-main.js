@@ -7,6 +7,7 @@
  */
 import { DEFAULT_MIN_PASSWORD_LENGTH } from "@convex-dev/auth/methods/username-password";
 import { createCloudRuntime, withTimeout } from "./cloud-runtime.js";
+import { mountSimulationCenter } from "./simulations-ui.js";
 import {
   accountStorageKey,
   acknowledgeOps,
@@ -1307,6 +1308,7 @@ async function bootstrap() {
   injectStyles();
   try {
     runtime = createCloudRuntime({ convexUrl: cloudConfig.convexUrl.trim() });
+    mountSimulationCenter({ runtime, getArchivedIds: () => App.getArchivedQuestionIds() });
     installHooks();
     ensureDialog();
     updateHeader();

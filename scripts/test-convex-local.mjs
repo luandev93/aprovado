@@ -390,12 +390,22 @@ async function main() {
       }),
       "QUESTION_ARCHIVED",
     );
+    await expectError(
+      b.client.mutation("simulations:start", {
+        title: "Duração inválida",
+        questionIds: ["farmacia:00:3"],
+        durationMinutes: 181,
+      }),
+      "INVALID_DURATION",
+    );
     const started = await b.client.mutation("simulations:start", {
       title: "Simulado de integração",
       questionIds: ["farmacia:00:3", "farmacia:00:5"],
+      durationMinutes: 30,
     });
     assert.equal(started.status, "in_progress");
     assert.equal(started.questionCount, 2);
+    assert.equal(started.deadlineAt, started.startedAt + 30 * 60_000);
     // Outra conta não acessa o simulado.
     assert.equal(
       await a.client.query("simulations:getMine", { simulationId: started.simulationId }),
@@ -443,6 +453,8 @@ async function main() {
       simulationId: started.simulationId,
     });
     assert.equal(mine.answers.length, 1);
+    assert.equal(mine.simulation.deadlineAt, started.deadlineAt);
+    assert.equal(mine.simulation.durationMinutes, 30);
     assert.deepEqual(mine.questionIds, ["farmacia:00:3", "farmacia:00:5"]);
     const list = await b.client.query("simulations:listMine", { limit: 10 });
     assert.ok(list.some((item) => item.simulationId === started.simulationId));
