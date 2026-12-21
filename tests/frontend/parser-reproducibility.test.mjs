@@ -57,6 +57,9 @@ test(
         "raciocinio:06:13",
         "raciocinio:06:20",
         "raciocinio:06:21",
+        ...JSON.parse(readFileSync(path.join(ROOT, "scripts", "excluded_questions.json"), "utf8")).questoes.map(
+          (item) => item.id,
+        ),
       ]);
       let total = 0;
       for (const subject of ["farmacia", "harrison", "informatica", "portugues", "raciocinio"]) {
@@ -70,7 +73,7 @@ test(
           total += pack.questions.length;
         }
       }
-      assert.equal(total, 9194);
+      assert.equal(total, 9173);
 
       const precache = readJson(path.join(generatedPublic, "data", "precache.json"));
       const version = readFileSync(path.join(generatedPublic, "version.js"), "utf8");

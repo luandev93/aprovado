@@ -1,0 +1,38 @@
+{
+  "_doc": "Alternativas cuja ordem das letras saiu embaralhada na extração do PDF (texto antes da letra ou colunas intercaladas). O parser confere que o texto abaixo, na ordem A→E, é exatamente o texto da fonte sem as letras. Não altera enunciado nem gabarito.",
+  "farmacia:22:3": {
+    "alternatives": [
+      {"id": "A", "text": "skank, óleo de haxixe e sinsemilla"},
+      {"id": "B", "text": "haxixe, maconha e Bhang"},
+      {"id": "C", "text": "ganja, óleo de haxixe e skank"},
+      {"id": "D", "text": "maconha, haxixe e sinsemilla"},
+      {"id": "E", "text": "skank, charas e maconha"}
+    ]
+  },
+  "farmacia:22:8": {
+    "alternatives": [
+      {"id": "A", "text": "Maconha."},
+      {"id": "B", "text": "Cocaína."},
+      {"id": "C", "text": "MDMA (Ecstasy)."},
+      {"id": "D", "text": "Fenciclidina."}
+    ]
+  },
+  "farmacia:22:9": {
+    "alternatives": [
+      {"id": "A", "text": "Estão corretas todas as afirmativas"},
+      {"id": "B", "text": "Estão corretas apenas as afirmativas I e II"},
+      {"id": "C", "text": "Estão corretas apenas as afirmativas I e III"},
+      {"id": "D", "text": "Estão corretas apenas as afirmativas II e III"},
+      {"id": "E", "text": "Está correta apenas a afirmativa I"}
+    ]
+  },
+  "farmacia:22:10": {
+    "alternatives": [
+      {"id": "A", "text": "Anfetamina; MDMA (3,4-Metilenodioximetanfetamina) ; cocaína"},
+      {"id": "B", "text": "MDMA (3,4-Metilenodioximetanfetamina); cocaína; maconha"},
+      {"id": "C", "text": "Heroína; cocaína; anfetamina"},
+      {"id": "D", "text": "Cocaína; LSD (Dietilamina do Ácido Lisérgico); maconha"},
+      {"id": "E", "text": "LSD (Dietilamina do Ácido Lisérgico); maconha; anfetamina"}
+    ]
+  }
+}

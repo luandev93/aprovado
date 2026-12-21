@@ -5,10 +5,7 @@ let archivedQuestionIds = new Set();
 try {
   const cachedArchived = JSON.parse(localStorage.getItem(ARCHIVED_STORAGE_KEY) || "[]");
   if (Array.isArray(cachedArchived)) {
-    archivedQuestionIds = new Set([
-      ...EDITORIAL_ARCHIVED_IDS,
-      ...cachedArchived.filter((id) => typeof id === "string"),
-    ]);
+    archivedQuestionIds = new Set(cachedArchived.filter((id) => typeof id === "string"));
   }
 } catch (error) {}
 
@@ -62,6 +59,12 @@ function emptyResume() {
 }
 
 function normalizeResume(data) {
+  const guard = window.AprovadoProgressGuard;
+  if (guard) {
+    const clean = guard.sanitizeProgress({ resume: data.resume, last: data.last });
+    data.resume = clean.resume;
+    data.last = clean.last;
+  }
   const resume = data.resume && typeof data.resume === "object" ? data.resume : emptyResume();
   resume.byAula = resume.byAula && typeof resume.byAula === "object" ? resume.byAula : {};
   resume.bySubject = resume.bySubject && typeof resume.bySubject === "object" ? resume.bySubject : {};
@@ -348,7 +351,7 @@ async function renderHome(indexes, token) {
       } catch (error) {
         detail = "Retomar a aula";
       }
-      resumeBlock = `<a class="resume-card" href="#/${current.subject}/${current.aula}">
+      resumeBlock = `<a class="resume-card" href="${escapeHtml(`#/${encodeURIComponent(current.subject)}/${encodeURIComponent(current.aula)}`)}">
         <span class="eyebrow">Continuar de onde parei</span>
         <strong>${escapeHtml(subjectName)} · Aula ${aulaMeta.slug}</strong>
         <span>${escapeHtml(aulaMeta.title)}</span>
@@ -361,7 +364,7 @@ async function renderHome(indexes, token) {
     const total = sumAulas(index);
     const stats = tally(`${subject.id}:`, total);
     const place = state.resume.bySubject[subject.id];
-    const href = place ? `#/${subject.id}/${place.aula}` : `#/${subject.id}`;
+    const href = place ? `#/${subject.id}/${encodeURIComponent(String(place.aula))}` : `#/${subject.id}`;
     const label = place ? "Continuar" : "Abrir aulas";
     return `<article class="card ${tone(subject.id)}">
       <p class="eyebrow">${escapeHtml(subject.name)}</p>
@@ -370,7 +373,7 @@ async function renderHome(indexes, token) {
       ${bar(total ? (stats.done / total) * 100 : 0, `Progresso em ${subject.name}`)}
       <p class="meta">${formatInt(stats.done)} estudadas · acurácia ${formatPct(stats.accuracy)}</p>
       <div class="actions">
-        <a class="primary" href="${href}">${label}</a>
+        <a class="primary" href="${escapeHtml(href)}">${label}</a>
         <a class="ghost text-btn" href="#/${subject.id}">Ver aulas</a>
       </div>
     </article>`;
@@ -803,8 +806,14 @@ function importProgress() {
       showNote("Este arquivo não é um progresso do Aprova360.");
       return;
     }
+    const guard = window.AprovadoProgressGuard;
+    if (!guard) {
+      showNote("Não foi possível validar o arquivo.");
+      return;
+    }
+    const clean = guard.sanitizeProgress(data);
     dialog.innerHTML = `<h2>Substituir o progresso deste aparelho?</h2>
-      <p>O arquivo traz ${formatInt(Object.keys(data.answers).length)} respostas.</p>
+      <p>O arquivo traz ${formatInt(Object.keys(clean.answers).length)} respostas válidas.</p>
       <form method="dialog" class="actions">
         <button type="submit" class="ghost" value="cancel">Cancelar</button>
         <button type="submit" class="primary" value="ok">Importar</button>
@@ -813,9 +822,9 @@ function importProgress() {
     dialog.addEventListener("close", function onClose() {
       dialog.removeEventListener("close", onClose);
       if (dialog.returnValue !== "ok") return;
-      state.answers = data.answers;
-      state.last = data.last && typeof data.last === "object" ? data.last : {};
-      state.resume = data.resume && typeof data.resume === "object" ? data.resume : emptyResume();
+      state.answers = clean.answers;
+      state.last = clean.last;
+      state.resume = clean.resume;
       normalizeResume(state);
       saveState();
       render();
@@ -1024,10 +1033,7 @@ function switchState(nextKey, nextState) {
 
 function setArchivedQuestionIds(ids) {
   if (!Array.isArray(ids)) return;
-  const next = new Set([
-    ...EDITORIAL_ARCHIVED_IDS,
-    ...ids.filter((id) => typeof id === "string"),
-  ]);
+  const next = new Set(ids.filter((id) => typeof id === "string"));
   let changed = next.size !== archivedQuestionIds.size;
   if (!changed) {
     for (const id of next) {
