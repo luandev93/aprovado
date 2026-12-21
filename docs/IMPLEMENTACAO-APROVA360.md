@@ -78,3 +78,10 @@ Respostas oficiais externas utilizadas para conferir casos específicos:
 O script `scripts/audit_question_completeness.py` verifica exclusivamente esses marcadores. Ele separa itens efetivamente sem resposta recuperada das exceções cuja fonte é uma imagem do PDF original. A CI falha para novos marcadores não resolvidos ou JSON inválido; as 9 exceções de imagem ficam registradas no relatório, sem serem declaradas como respondidas.
 
 Nenhum enunciado ou alternativa foi reescrito. Comentários só receberam complemento nos itens em que isso era necessário para explicar a resposta recuperada ou sinalizar conflito com o gabarito oficial.
+
+## Correções do QA de 21/12/2026
+
+- O parser passou a separar alternativas grudadas, corrigir letra repetida no lugar da ausente, aceitar blocos f)–j), escolher o bloco final de alternativas quando o enunciado traz lista a)–e) e reconhecer "C) Certo." com ponto. Alternativas embaralhadas pela extração do PDF ficam em `scripts/alternative_layout_overrides.json`, com conferência de que o texto é idêntico ao da fonte. Nenhum gabarito foi alterado.
+- **21 questões foram excluídas do catálogo publicado** por não terem alternativas em texto na fonte (18 só em imagem, 2 com o gabarito numa alternativa ausente, 1 com comentário e outra questão misturados). A lista, com o motivo de cada uma, está em `scripts/excluded_questions.json`; o parser se recusa a excluir uma questão pontuável. O catálogo passa de 9.194 para 9.173 questões.
+- `public/js/app.js` deixou de usar `EDITORIAL_ARCHIVED_IDS` (inexistente) e a importação de progresso passa por `public/js/progress-guard.js`.
+- Pendente de conferência editorial (RT): gabaritos conflitantes em Raciocínio aula 04 (66–85 × 46–65) e Farmácia 18:26 × 19:39 e 18:37 × 19:47.

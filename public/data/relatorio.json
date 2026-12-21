@@ -3,9 +3,9 @@
     "subject": "farmacia",
     "name": "Farmácia",
     "source": "Farmacia_Consolidado_Aulas_00-35_4531.md",
-    "headerCount": 1292,
-    "parsed": 1292,
-    "expected": 1292,
+    "headerCount": 1289,
+    "parsed": 1289,
+    "expected": 1289,
     "failures": [],
     "aulas": [
       {
@@ -42,10 +42,10 @@
       {
         "n": 2,
         "title": "Principais Classes de Fármacos que Atuam no Sistema Cardiovascular",
-        "count": 36,
-        "scorable": 36,
+        "count": 35,
+        "scorable": 35,
         "types": {
-          "mc": 36
+          "mc": 35
         },
         "reasons": {},
         "unresolvedTexto": [],
@@ -78,9 +78,7 @@
           "mc": 36,
           "ce": 1
         },
-        "reasons": {
-          "letra_acrescentada": 1
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -150,15 +148,14 @@
       {
         "n": 9,
         "title": "Boas Práticas de Manipulação de Preparações Magistrais e Oficinais",
-        "count": 35,
-        "scorable": 34,
+        "count": 34,
+        "scorable": 33,
         "types": {
           "open": 1,
-          "mc": 34
+          "mc": 33
         },
         "reasons": {
-          "nao_explicitado": 1,
-          "letra_acrescentada": 1
+          "nao_explicitado": 1
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -233,15 +230,13 @@
       {
         "n": 14,
         "title": "Assistência Farmacêutica",
-        "count": 86,
-        "scorable": 86,
+        "count": 85,
+        "scorable": 85,
         "types": {
-          "mc": 74,
+          "mc": 73,
           "ce": 12
         },
-        "reasons": {
-          "letra_acrescentada": 1
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -371,9 +366,7 @@
           "mc": 36,
           "ce": 17
         },
-        "reasons": {
-          "letra_acrescentada": 1
-        },
+        "reasons": {},
         "unresolvedTexto": [],
         "emptyStatement": [],
         "missingComment": [],
@@ -489,8 +482,8 @@
         "count": 25,
         "scorable": 25,
         "types": {
-          "mc": 24,
-          "ce": 1
+          "mc": 23,
+          "ce": 2
         },
         "reasons": {},
         "unresolvedTexto": [],
@@ -601,7 +594,7 @@
         "anomalyCount": 0
       }
     ],
-    "scorable": 1286,
+    "scorable": 1283,
     "unresolvedTexto": 0,
     "missingComment": 4,
     "anomalyCount": 0,
@@ -699,8 +692,7 @@
           "image": 2
         },
         "reasons": {
-          "imagem": 2,
-          "letra_acrescentada": 1
+          "imagem": 2
         },
         "unresolvedTexto": [],
         "emptyStatement": [],
@@ -794,8 +786,8 @@
         "types": {
           "ce": 63,
           "open": 2,
-          "image": 2,
-          "mc": 82
+          "mc": 82,
+          "image": 2
         },
         "reasons": {
           "nao_explicitado": 2,
@@ -942,16 +934,16 @@
     "unresolvedTexto": 0,
     "missingComment": 0,
     "anomalyCount": 2,
-    "imageOnly": 9,
+    "imageOnly": 6,
     "withTextoBase": 91
   },
   {
     "subject": "informatica",
     "name": "Informática",
     "source": "Informatica_Consolidado_Aulas_00-15.md",
-    "headerCount": 2739,
-    "parsed": 2739,
-    "expected": 2739,
+    "headerCount": 2725,
+    "parsed": 2725,
+    "expected": 2725,
     "failures": [],
     "aulas": [
       {
@@ -994,10 +986,10 @@
       {
         "n": 2,
         "title": "Navegadores (Edge, Chrome, Internet Explorer, Firefox)",
-        "count": 431,
-        "scorable": 429,
+        "count": 429,
+        "scorable": 427,
         "types": {
-          "mc": 338,
+          "mc": 336,
           "ce": 91,
           "open": 2
         },
@@ -1111,10 +1103,10 @@
       {
         "n": 8,
         "title": "LibreOffice Calc",
-        "count": 124,
-        "scorable": 124,
+        "count": 123,
+        "scorable": 123,
         "types": {
-          "mc": 105,
+          "mc": 104,
           "ce": 19
         },
         "reasons": {},
@@ -1148,10 +1140,10 @@
       {
         "n": 10,
         "title": "LibreOffice Writer",
-        "count": 147,
-        "scorable": 146,
+        "count": 140,
+        "scorable": 139,
         "types": {
-          "mc": 135,
+          "mc": 128,
           "ce": 12
         },
         "reasons": {
@@ -1168,10 +1160,10 @@
       {
         "n": 11,
         "title": "Microsoft PowerPoint",
-        "count": 75,
-        "scorable": 74,
+        "count": 74,
+        "scorable": 73,
         "types": {
-          "mc": 66,
+          "mc": 65,
           "ce": 8,
           "open": 1
         },
@@ -1203,10 +1195,10 @@
       {
         "n": 13,
         "title": "Windows 10",
-        "count": 177,
-        "scorable": 177,
+        "count": 174,
+        "scorable": 174,
         "types": {
-          "mc": 160,
+          "mc": 157,
           "ce": 17
         },
         "reasons": {},
@@ -1252,30 +1244,30 @@
         "anomalyCount": 0
       }
     ],
-    "scorable": 2726,
+    "scorable": 2712,
     "unresolvedTexto": 0,
     "missingComment": 1,
     "anomalyCount": 1,
-    "imageOnly": 3,
+    "imageOnly": 2,
     "withTextoBase": 1
   },
   {
     "subject": "raciocinio",
     "name": "Raciocínio Lógico",
     "source": "Raciocinio_Logico_Consolidado_Aulas_00-15.md",
-    "headerCount": 1819,
-    "parsed": 1819,
-    "expected": 1819,
+    "headerCount": 1815,
+    "parsed": 1815,
+    "expected": 1815,
     "failures": [],
     "aulas": [
       {
         "n": 0,
         "title": "Lógica de Proposições – Proposições, Conectivos, Tabela-Verdade, Tautologia",
-        "count": 261,
-        "scorable": 260,
+        "count": 259,
+        "scorable": 258,
         "types": {
           "ce": 68,
-          "mc": 192,
+          "mc": 190,
           "open": 1
         },
         "reasons": {
@@ -1338,10 +1330,10 @@
       {
         "n": 4,
         "title": "Teoria dos Conjuntos e Princípio da Inclusão-Exclusão",
-        "count": 86,
-        "scorable": 84,
+        "count": 85,
+        "scorable": 83,
         "types": {
-          "mc": 67,
+          "mc": 66,
           "ce": 17,
           "open": 2
         },
@@ -1462,10 +1454,10 @@
       {
         "n": 9,
         "title": "Frações, Razão, Proporção e Proporcionalidade",
-        "count": 201,
-        "scorable": 201,
+        "count": 200,
+        "scorable": 200,
         "types": {
-          "mc": 182,
+          "mc": 181,
           "ce": 19
         },
         "reasons": {},
@@ -1575,11 +1567,11 @@
         "anomalyCount": 0
       }
     ],
-    "scorable": 1816,
+    "scorable": 1812,
     "unresolvedTexto": 0,
     "missingComment": 19,
     "anomalyCount": 2,
-    "imageOnly": 5,
+    "imageOnly": 0,
     "withTextoBase": 10
   },
   {

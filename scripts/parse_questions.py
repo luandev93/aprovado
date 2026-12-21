@@ -39,6 +39,28 @@ EXCLUDED_QUESTION_IDS = frozenset({
     "raciocinio:06:21",
 })
 
+# Questões sem alternativas em texto na fonte, retiradas por decisão editorial
+# (lista versionada com motivo). Só podem ser excluídas se o parser as marcar
+# como não pontuáveis: uma questão respondível nunca sai por engano.
+EXCLUDED_UNANSWERABLE_PATH = ROOT / "scripts" / "excluded_questions.json"
+
+
+def load_unanswerable_exclusions() -> dict[str, str]:
+    if not EXCLUDED_UNANSWERABLE_PATH.exists():
+        return {}
+    data = json.loads(EXCLUDED_UNANSWERABLE_PATH.read_text(encoding="utf-8"))
+    out = {}
+    for item in data.get("questoes", []):
+        qid, reason = item.get("id"), item.get("motivo")
+        if not isinstance(qid, str) or not isinstance(reason, str) or not reason.strip():
+            raise ValueError(f"excluded_questions.json: item inválido {item!r}")
+        out[qid] = reason
+    return out
+
+
+UNANSWERABLE_EXCLUSIONS = load_unanswerable_exclusions()
+ALL_EXCLUDED_IDS = EXCLUDED_QUESTION_IDS | frozenset(UNANSWERABLE_EXCLUSIONS)
+
 
 def load_editorial_overrides() -> dict[str, dict]:
     """Correções pontuais de gabarito já validadas editorialmente (PR #9).
@@ -82,6 +104,27 @@ def apply_editorial_override(question: dict) -> None:
     elif "ANULAD" in str(question.get("gabaritoRaw") or "").upper():
         question["reason"] = "anulada"
 
+LAYOUT_OVERRIDES_PATH = ROOT / "scripts" / "alternative_layout_overrides.json"
+
+
+def load_layout_overrides() -> dict[str, dict]:
+    """Reordenação de alternativas embaralhadas pela extração do PDF.
+
+    Só vale para registros em que as letras saíram fora do lugar (texto antes
+    da letra, duas colunas intercaladas). O parser confere que o texto das
+    alternativas é exatamente o texto da fonte, na mesma ordem, sem as letras:
+    nenhuma palavra é acrescentada, removida ou trocada, e o gabarito não muda.
+    """
+    if not LAYOUT_OVERRIDES_PATH.exists():
+        return {}
+    data = json.loads(LAYOUT_OVERRIDES_PATH.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError("alternative_layout_overrides.json deve ser um objeto por id de questão")
+    return {key: value for key, value in data.items() if not key.startswith("_")}
+
+
+LAYOUT_OVERRIDES = load_layout_overrides()
+
 AULA_RE = re.compile(r"^# Aula (\d+)\s*[–—-]\s*(.+?)\s*$")
 QHEAD_RE = re.compile(r"^### Questão\s+(\d+)(?:\s*\((.*)\))?\s*$")
 GAB_RE = re.compile(r"^\*\*Gabarito:\*\*\s*(.*)$")
@@ -120,7 +163,7 @@ CE_PAIR_RE = re.compile(
     re.IGNORECASE,
 )
 CE_LABELED_RE = re.compile(
-    r"(?mi)^[ \t]*([CE])\)\s*(Certo|Errado|Correto|Incorreto)\s*$"
+    r"(?mi)^[ \t]*([CE])\)\s*(Certo|Errado|Correto|Incorreto)\.?\s*$"
 )
 SEP_ROW_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$")
 
@@ -129,7 +172,7 @@ SUBJECTS = (
         "id": "farmacia",
         "name": "Farmácia",
         "file": "Farmacia_Consolidado_Aulas_00-35_4531.md",
-        "expected": 1292,
+        "expected": 1289,
     },
     {
         "id": "portugues",
@@ -141,22 +184,22 @@ SUBJECTS = (
         "id": "informatica",
         "name": "Informática",
         "file": "Informatica_Consolidado_Aulas_00-15.md",
-        "expected": 2739,
+        "expected": 2725,
         "expected_aulas": {
             0: 105,
             1: 127,
-            2: 431,
+            2: 429,
             3: 315,
             4: 58,
             5: 128,
             6: 290,
             7: 225,
-            8: 124,
+            8: 123,
             9: 203,
-            10: 147,
-            11: 75,
+            10: 140,
+            11: 74,
             12: 54,
-            13: 177,
+            13: 174,
             14: 227,
             15: 53,
         },
@@ -165,18 +208,18 @@ SUBJECTS = (
         "id": "raciocinio",
         "name": "Raciocínio Lógico",
         "file": "Raciocinio_Logico_Consolidado_Aulas_00-15.md",
-        "expected": 1819,
+        "expected": 1815,
         "expected_aulas": {
-            0: 261,
+            0: 259,
             1: 163,
             2: 85,
             3: 119,
-            4: 86,
+            4: 85,
             5: 57,
             6: 126,
             7: 82,
             8: 116,
-            9: 201,
+            9: 200,
             10: 64,
             11: 88,
             12: 114,
@@ -279,16 +322,57 @@ def extract_alternatives(text: str, prefer: str | None = None) -> tuple[str, lis
     ones so a letter mentioned inside an option does not swallow the next
     option. If `prefer` (the gabarito letter) is given, only a run that
     contains it is removed from the statement."""
+    result = _extract_alternatives_core(text, prefer)
+    if prefer and result[1] and _chunk_has_new_sequence(result[1]):
+        trailing = _trailing_run(text, prefer)
+        if trailing:
+            return trailing
+    return result
+
+
+def _extract_alternatives_core(text: str, prefer: str | None) -> tuple[str, list[dict]]:
     line_run = _best_run(_match_letters(LINE_MARKER_RE, text), prefer)
+    inline_run = _best_run(_match_letters(MARKER_RE, text), prefer)
+    if line_run and inline_run:
+        # Uma linha com "c)texto d)texto e)texto" continua o bloco de linhas:
+        # o bloco inline vence quando contém todas as letras do bloco de
+        # linhas, começa no mesmo marcador e vai além dele.
+        line_letters = [letter for _s, _e, letter in line_run]
+        inline_letters = [letter for _s, _e, letter in inline_run]
+        if (
+            len(inline_letters) > len(line_letters)
+            and set(line_letters) <= set(inline_letters)
+            and set(inline_letters) <= set("ABCDE")
+            and inline_run[0][2] == line_run[0][2]
+            and abs(inline_run[0][1] - line_run[0][1]) <= 3
+        ):
+            parsed = _alts_from_run(text, inline_run)
+            if parsed:
+                return parsed
     if line_run:
         parsed = _alts_from_run(text, line_run)
         if parsed:
             return parsed
-    inline_run = _best_run(_match_letters(MARKER_RE, text), prefer)
     if inline_run:
         parsed = _alts_from_run(text, inline_run)
         if parsed:
             return parsed
+    if prefer:
+        repaired = _best_run(_repair_letters(_match_letters(MARKER_RE, text)), prefer)
+        if repaired:
+            parsed = _alts_from_run(text, repaired)
+            if parsed:
+                return parsed
+        # Blocos impressos como f)–j) no lugar de a)–e).
+        shifted_matches = [
+            (s, e, chr(ord(letter) - 5))
+            for s, e, letter in _match_letters(MARKER_RE, text)
+            if "F" <= letter <= "J"
+        ]
+        if [letter for _s, _e, letter in shifted_matches] == list("ABCDE"):
+            parsed = _alts_from_run(text, shifted_matches)
+            if parsed:
+                return parsed
     if prefer:
         # A clean printed block that simply does not contain that letter
         # (for example options labeled F–J) stays intact and unscored later.
@@ -305,6 +389,97 @@ def extract_alternatives(text: str, prefer: str | None = None) -> tuple[str, lis
             if parsed:
                 return parsed
     return text.strip(), []
+
+
+TRAILING_MARKERS_RE = re.compile(
+    r"(?:\s*(?:[-*•●○]\s*)?(?:\*\*)?(?:\([A-Ja-j]\)|[A-Ja-j]\))(?:\*\*)?)+\s*$"
+)
+FOREIGN_CITATION_RE = re.compile(r"\s\([^()\n]{2,60}/[^()\n]*\d[^()\n]*\)\s+\S")
+MIXED_COMMENT_RE = re.compile(r"\bA alternativa [A-E] está (?:correta|incorreta)\b", re.IGNORECASE)
+BLANK_ALTS_NOTE = "Alternativas em imagem no PDF original (não extraíveis como texto)."
+
+
+def _norm_words(text: str) -> str:
+    return " ".join(text.replace("|", " ").split())
+
+
+def apply_layout_override(qid: str, body: str) -> tuple[str, list[dict]] | None:
+    override = LAYOUT_OVERRIDES.get(qid)
+    if not override:
+        return None
+    alts = override.get("alternatives")
+    if not isinstance(alts, list) or len(alts) < 2:
+        raise ValueError(f"{qid}: alternative_layout_overrides.json sem alternativas")
+    first = alts[0]["text"]
+    cut = body.find(first)
+    if cut < 0:
+        raise ValueError(f"{qid}: texto da alternativa {alts[0]['id']} não está na fonte")
+    statement = TRAILING_MARKERS_RE.sub("", body[:cut]).rstrip()
+    tail = MARKER_RE.sub(" ", body[cut:])
+    tail = re.sub(r"(?m)^\s*[-*•●○]\s*", " ", tail)
+    joined = " ".join(alt["text"] for alt in alts)
+    if _norm_words(tail) != _norm_words(joined):
+        raise ValueError(
+            f"{qid}: alternative_layout_overrides.json não reproduz o texto da fonte"
+        )
+    letters = [alt["id"] for alt in alts]
+    if letters != sorted(letters) or not acceptable(letters):
+        raise ValueError(f"{qid}: letras inválidas no override de layout")
+    return statement.strip(), [{"id": alt["id"], "text": alt["text"].strip()} for alt in alts]
+
+
+def _repair_letters(matches: list[tuple[int, int, str]]) -> list[tuple[int, int, str]]:
+    """Corrige uma letra repetida que ocupa o lugar de uma ausente.
+
+    Ex.: "c) Didanosina e) Etravirina e) Lamivudina" (o 1º "e)" é o "d)") e
+    "d) tem. D) existem." (o 2º "d)" é o "e)"). Só troca quando a letra
+    esperada não aparece em nenhum outro marcador do bloco.
+    """
+    letters = [letter for _s, _e, letter in matches]
+    present = set(letters)
+    fixed = list(letters)
+    for i in range(1, len(fixed)):
+        prev = fixed[i - 1]
+        expected = chr(ord(prev) + 1)
+        if expected in present:
+            continue
+        nxt = fixed[i + 1] if i + 1 < len(fixed) else None
+        if fixed[i] == nxt and fixed[i] > expected:
+            fixed[i] = expected
+            present.add(expected)
+        elif fixed[i] == prev and (nxt is None or nxt > expected):
+            fixed[i] = expected
+            present.add(expected)
+    return [(s, e, fixed[i]) for i, (s, e, _l) in enumerate(matches)]
+
+
+def _trailing_run(text: str, prefer: str) -> tuple[str, list[dict]] | None:
+    """Alternativas são o bloco final. Quando o enunciado traz uma lista
+    rotulada a)–e) (colunas para relacionar) seguida das alternativas a)–d),
+    o bloco que vai até o fim do texto e começa em A é o das alternativas."""
+    matches = _match_letters(MARKER_RE, text)
+    for i, (_s, _e, letter) in enumerate(matches):
+        if letter != "A" or i == 0:
+            continue
+        seen: list[str] = []
+        run = []
+        for item in matches[i:]:
+            if item[2] in seen:
+                break
+            seen.append(item[2])
+            run.append(item)
+        if len(run) != len(matches) - i or len(run) < 3:
+            continue
+        if not acceptable(seen) or prefer not in seen:
+            continue
+        parsed = _alts_from_run(text, run)
+        if parsed:
+            return parsed
+    return None
+
+
+def _chunk_has_new_sequence(alts: list[dict]) -> bool:
+    return any(re.search(r"(?:^|\s)a\)\s*\S", alt["text"]) for alt in alts)
 
 
 def parse_gabarito(raw: str) -> dict:
@@ -453,24 +628,33 @@ def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
     prefer = None
     if not word_key and gab["key"] in set("ABCDEFG"):
         prefer = gab["key"]
+    qid = f"{subject}:{aula_n:02d}:{number}"
+    layout_note = None
+    alt_problem = None
+    layout = None if word_key else apply_layout_override(qid, body)
     if word_key:
         # Julgue-style items sometimes quote lettered examples inside the stem.
         statement, alts = body.strip(), []
+    elif layout:
+        statement, alts = layout
     else:
         statement, alts = extract_alternatives(body, prefer)
         if prefer and not alts and MARKER_RE.search(body):
-            # The options are in the statement, but the letters are jammed
-            # together. Keep that text and offer the printed letters plus the
-            # gabarito letter so the question can still be answered.
-            found = []
-            for _s, _e, letter in _match_letters(MARKER_RE, body):
-                if letter not in found and letter in set("ABCDE"):
-                    found.append(letter)
-            if prefer not in found:
-                found.append(prefer)
-            found.sort()
-            statement = body.strip()
-            alts = [{"id": letter, "text": ""} for letter in found]
+            # Só as letras foram extraídas (alternativas em imagem no PDF) ou
+            # elas saíram embaralhadas. Nada de botões vazios: a questão fica
+            # sem pontuação, com gabarito e comentário visíveis.
+            statement = TRAILING_MARKERS_RE.sub("", body).strip()
+            alt_problem = "alternativas_sem_texto"
+            layout_note = BLANK_ALTS_NOTE
+        if alts and FOREIGN_CITATION_RE.search(alts[-1]["text"]):
+            # Outra questão colada no fim da última alternativa.
+            last = alts[-1]["text"]
+            foreign = FOREIGN_CITATION_RE.search(last)
+            if MARKER_RE.search(last[foreign.start():]):
+                alts[-1]["text"] = last[: foreign.start()].rstrip()
+        if any(MIXED_COMMENT_RE.search(alt["text"]) for alt in alts):
+            # Comentário e outra questão misturados nas alternativas.
+            alt_problem = "fonte_mesclada"
 
     qtype = "open"
     if image_note and not statement and not alts:
@@ -508,13 +692,15 @@ def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
 
     if qtype == "mc" and gab["key"] in set("ABCDEFG"):
         ids = {alt["id"] for alt in alts}
-        if gab["key"] not in ids and alts:
-            alts.append({"id": gab["key"], "text": ""})
-            alts.sort(key=lambda item: item["id"])
-            gab["reason"] = "letra_acrescentada"
-        elif gab["scorable"] and gab["key"] not in ids:
+        if gab["scorable"] and gab["key"] not in ids:
+            # A fonte não traz o texto da alternativa do gabarito: não se
+            # acrescenta letra vazia para não pontuar uma resposta invisível.
             gab["scorable"] = False
             gab["reason"] = "gabarito_fora_das_alternativas"
+
+    if alt_problem:
+        gab["scorable"] = False
+        gab["reason"] = alt_problem
 
     if qtype == "image":
         statement = image_note or statement
@@ -539,7 +725,7 @@ def parse_question(block: list[str], aula_n: int, subject: str) -> dict:
         "imageOnly": qtype == "image" or bool(image_note and not alts and qtype != "mc"),
         "imageNote": image_note,
         "textoBaseRef": texto_ref,
-        "figureNote": "\n".join(figure_notes),
+        "figureNote": "\n".join(figure_notes + ([layout_note] if layout_note else [])),
         "figures": figures,
         "commentFigures": comment_figures,
     }
@@ -566,6 +752,7 @@ def parse_file(subject: dict) -> tuple[list[dict], dict]:
     q_at = [i for i, line in enumerate(lines) if line.startswith("### Questão")]
     parsed_aulas = []
     failures = []
+    excluded_seen: set[str] = set()
     for index, (start, match) in enumerate(aulas_at):
         end = aulas_at[index + 1][0] if index + 1 < len(aulas_at) else len(lines)
         number = int(match.group(1))
@@ -579,6 +766,13 @@ def parse_file(subject: dict) -> tuple[list[dict], dict]:
             try:
                 question = parse_question(block, number, subject["id"])
                 if question["id"] in EXCLUDED_QUESTION_IDS:
+                    continue
+                if question["id"] in UNANSWERABLE_EXCLUSIONS:
+                    if question["scorable"]:
+                        raise ValueError(
+                            f"{question['id']} está pontuável; não pode ser excluída por excluded_questions.json"
+                        )
+                    excluded_seen.add(question["id"])
                     continue
                 apply_editorial_override(question)
                 questions.append(question)
@@ -630,7 +824,13 @@ def parse_file(subject: dict) -> tuple[list[dict], dict]:
             }
         )
     total = sum(len(aula["questions"]) for aula in parsed_aulas)
-    header_count = len(q_at) - sum(1 for question_id in EXCLUDED_QUESTION_IDS if question_id.startswith(subject["id"] + ":"))
+    missing = sorted(
+        qid for qid in UNANSWERABLE_EXCLUSIONS
+        if qid.startswith(subject["id"] + ":") and qid not in excluded_seen
+    )
+    if missing:
+        failures.append({"aula": None, "header": "", "error": f"exclusões sem questão na fonte: {missing}"})
+    header_count = len(q_at) - sum(1 for question_id in ALL_EXCLUDED_IDS if question_id.startswith(subject["id"] + ":"))
     report = {
         "subject": subject["id"],
         "name": subject["name"],
@@ -658,7 +858,14 @@ def parse_file(subject: dict) -> tuple[list[dict], dict]:
                 "reason": q["reason"],
             }
             for q in questions
-            if q["reason"] in {"gabarito_fora_das_alternativas", "sem_alternativas", "unparsed"}
+            if q["reason"]
+            in {
+                "gabarito_fora_das_alternativas",
+                "sem_alternativas",
+                "unparsed",
+                "alternativas_sem_texto",
+                "fonte_mesclada",
+            }
         ]
         empty_statement = [q["n"] for q in questions if not q["statement"] and not q.get("imageNote")]
         missing_comment = [q["n"] for q in questions if not q["comment"]]
@@ -908,7 +1115,7 @@ def main() -> int:
     expected = next(item for item in SUBJECTS if item["id"] == "raciocinio")["expected_aulas"]
     got = {aula["n"]: aula["count"] for aula in logica["aulas"]}
     assert got == expected, got
-    assert sum(got.values()) == 1819
+    assert sum(got.values()) == 1815
     harrison = json.loads((DATA / "harrison" / "index.json").read_text(encoding="utf-8"))
     expected_h = next(item for item in SUBJECTS if item["id"] == "harrison")["expected_aulas"]
     got_h = {aula["n"]: aula["count"] for aula in harrison["aulas"]}

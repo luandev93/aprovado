@@ -1,5 +1,5 @@
 {
-  "version": "4539a0f128de074a",
+  "version": "2062af988ed3bcf0",
   "files": [
     ".nojekyll",
     "brand-mark.svg",
@@ -118,6 +118,7 @@
     "js/brand.js",
     "js/cloud-loader.js",
     "js/cloud.bundle.js",
+    "js/progress-guard.js",
     "manifest.json",
     "version.js"
   ]
