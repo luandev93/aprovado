@@ -1,0 +1,90 @@
+{
+  "_doc": "Questões retiradas do catálogo publicado por decisão do LUAN em 21/12/2026: não têm alternativas em texto que permitam responder. A fonte em sources/ permanece para rastreabilidade. O parser recusa excluir uma questão que esteja pontuável.",
+  "decididoEm": "2026-12-21",
+  "questoes": [
+    {
+      "id": "farmacia:02:2",
+      "motivo": "comentário e outra questão misturados nas alternativas; o comentário indica D e o gabarito indica E"
+    },
+    {
+      "id": "farmacia:09:22",
+      "motivo": "gabarito E, mas a fonte só traz as alternativas A a D"
+    },
+    {
+      "id": "farmacia:14:35",
+      "motivo": "gabarito E, mas a fonte só traz as alternativas A a D"
+    },
+    {
+      "id": "informatica:02:202",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:02:205",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:08:100",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:10:90",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:10:95",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:10:104",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:10:106",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:10:123",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:10:129",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:10:133",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:11:16",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:13:18",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:13:82",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "informatica:13:94",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "raciocinio:00:222",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "raciocinio:00:225",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "raciocinio:04:45",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    },
+    {
+      "id": "raciocinio:09:40",
+      "motivo": "alternativas só em imagem no PDF original; o texto não existe na fonte"
+    }
+  ]
+}

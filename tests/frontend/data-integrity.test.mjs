@@ -28,7 +28,7 @@ function lessonFiles() {
     );
 }
 
-test("inventário pedagógico: 5 disciplinas, 95 aulas e 9.194 questões com IDs estáveis", () => {
+test("inventário pedagógico: 5 disciplinas, 95 aulas e 9.173 questões com IDs estáveis", () => {
   const indexes = [];
   let total = 0;
   for (const subject of ["farmacia", "harrison", "informatica", "portugues", "raciocinio"]) {
@@ -41,7 +41,7 @@ test("inventário pedagógico: 5 disciplinas, 95 aulas e 9.194 questões com IDs
       total += aula.count;
     }
   }
-  assert.equal(total, 9194);
+  assert.equal(total, 9173);
   const files = lessonFiles();
   assert.equal(files.length, 95);
   const seen = new Set();
@@ -66,7 +66,7 @@ test("inventário pedagógico: 5 disciplinas, 95 aulas e 9.194 questões com IDs
       }
     }
   }
-  assert.equal(seen.size, 9194);
+  assert.equal(seen.size, 9173);
 });
 
 test("índices e relatório refletem as questões efetivamente geradas", () => {
@@ -94,7 +94,7 @@ test("índices e relatório refletem as questões efetivamente geradas", () => {
   }
   assert.equal(
     report.reduce((sum, entry) => sum + entry.parsed, 0),
-    9194,
+    9173,
   );
 });
 
